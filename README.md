@@ -1,21 +1,19 @@
-# Ranch control
+# Ranch control — app mobile
 
-App mobile offline-first para escrituração zootécnica (avicultura de postura), com sincronização para uma base online e painel web de visualização.
+App Flutter offline-first para escrituração zootécnica (avicultura de postura). Os registros são salvos no aparelho e sincronizados com a base online; o painel web fica em um repositório separado.
 
-## Estrutura
-
-```text
-apps/
-  mobile/    # app Flutter
-  web/       # painel web (futuro)
-firebase/    # regras e Cloud Functions (futuro)
-docs/adr/    # registros de decisão de arquitetura
-```
-
-## Rodando o app
+## Rodando
 
 ```bash
-cd apps/mobile
 flutter pub get
 flutter run
+```
+
+## Estrutura do repositório
+
+```text
+lib/         # código do app (arquitetura por feature)
+test/        # testes, espelhando lib/
+firebase/    # regras do Firestore e Cloud Functions (futuro)
+docs/adr/    # registros de decisão de arquitetura
 ```
