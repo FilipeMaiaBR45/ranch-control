@@ -21,9 +21,10 @@ class DailyEntryForm extends StatefulWidget {
 
 class _DailyEntryFormState extends State<DailyEntryForm> {
   final _formKey = GlobalKey<FormState>();
-
   final _cleanTraysController = TextEditingController();
   final _deadBirdsController = TextEditingController();
+
+  DateTime _date = DateUtils.dateOnly(DateTime.now());
 
   @override
   void dispose() {
@@ -51,48 +52,78 @@ class _DailyEntryFormState extends State<DailyEntryForm> {
     return null;
   }
 
+  Future<void> _pickDate() async {
+    final today = DateUtils.dateOnly(DateTime.now());
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _date,
+      firstDate: DateTime(today.year - 1),
+      lastDate: today,
+      initialEntryMode: DatePickerEntryMode.calendarOnly,
+    );
+
+    if (picked == null) return;
+
+    setState(() {
+      _date = picked;
+    });
+  }
+
+  String _formatDate(DateTime date) {
+    final day = date.day.toString().padLeft(2, '0');
+    final month = date.month.toString().padLeft(2, '0');
+    return '$day/$month/${date.year}';
+  }
+
+  void _save() {
+    if (!_formKey.currentState!.validate()) return;
+
+    final cleanTrays = int.parse(_cleanTraysController.text.trim());
+    final deadBirds = int.parse(_deadBirdsController.text.trim());
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'Lançamento de ${_formatDate(_date)} salvo: $cleanTrays bandejas limpas, $deadBirds aves mortas',
+        ),
+      ),
+    );
+
+    _cleanTraysController.clear();
+    _deadBirdsController.clear();
+    FocusScope.of(context).unfocus();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Form(
       key: _formKey,
       child: ListView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(16),
         children: [
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.calendar_today),
+            title: const Text('Data de lançamento'),
+            subtitle: Text(_formatDate(_date)),
+            onTap: _pickDate,
+          ),
+          const SizedBox(height: 16),
           TextFormField(
             controller: _cleanTraysController,
             decoration: const InputDecoration(labelText: 'Bandejas limpas'),
             keyboardType: TextInputType.number,
             validator: _validateNonNegativeInt,
           ),
-          const SizedBox(height: 16.0),
+          const SizedBox(height: 16),
           TextFormField(
             controller: _deadBirdsController,
             decoration: const InputDecoration(labelText: 'Aves mortas'),
             keyboardType: TextInputType.number,
             validator: _validateNonNegativeInt,
           ),
-          const SizedBox(height: 24.0),
-          FilledButton(
-            onPressed: () {
-              if (_formKey.currentState!.validate()) {
-                final cleanTrays = int.parse(_cleanTraysController.text.trim());
-                final deadBirds = int.parse(_deadBirdsController.text.trim());
-
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      'Lançamento salvo: $cleanTrays bandejas limpas, $deadBirds aves mortas',
-                    ),
-                  ),
-                );
-
-                _cleanTraysController.clear();
-                _deadBirdsController.clear();
-                FocusScope.of(context).unfocus();
-              }
-            },
-            child: const Text('Salvar'),
-          ),
+          const SizedBox(height: 24),
+          FilledButton(onPressed: _save, child: const Text('Salvar')),
         ],
       ),
     );
