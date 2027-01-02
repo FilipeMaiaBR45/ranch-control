@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:ranch_control/daily_entry_page.dart';
+import 'package:ranch_control/features/daily_entries/presentation/pages/daily_entry_page.dart';
 
 class RanchControlApp extends StatelessWidget {
   const RanchControlApp({super.key});

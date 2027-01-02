@@ -1,17 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ranch_control/daily_entry.dart';
-
-class DailyEntryPage extends StatelessWidget {
-  const new({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Lançamento do dia')),
-      body: const DailyEntryForm(),
-    );
-  }
-}
+import 'package:ranch_control/features/daily_entries/domain/entities/daily_entry.dart';
 
 class DailyEntryForm extends StatefulWidget {
   const DailyEntryForm({super.key});
