@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-
-import 'daily_entry_page.dart';
+import 'package:ranch_control/daily_entry_page.dart';
 
 void main() {
   runApp(const RanchControlApp());

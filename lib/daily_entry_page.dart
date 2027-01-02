@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-
-import 'daily_entry.dart';
+import 'package:ranch_control/daily_entry.dart';
 
 class DailyEntryPage extends StatelessWidget {
-  const DailyEntryPage({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -104,7 +103,8 @@ class _DailyEntryFormState extends State<DailyEntryForm> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'Lançamento de ${_formatDate(_date)} salvo: $cleanTrays bandejas limpas, $deadBirds aves mortas',
+          'Lançamento de ${_formatDate(_date)} salvo: '
+          '$cleanTrays bandejas limpas, $deadBirds aves mortas',
         ),
       ),
     );
@@ -155,7 +155,8 @@ class _DailyEntryFormState extends State<DailyEntryForm> {
             ListTile(
               title: Text(_formatDate(entry.date)),
               subtitle: Text(
-                '${entry.cleanTrays} bandejas limpas, ${entry.deadBirds} aves mortas',
+                '${entry.cleanTrays} bandejas limpas, '
+                '${entry.deadBirds} aves mortas',
               ),
             ),
         ],
