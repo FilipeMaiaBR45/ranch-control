@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'daily_entry.dart';
+
 class DailyEntryPage extends StatelessWidget {
   const DailyEntryPage({super.key});
 
@@ -25,6 +27,8 @@ class _DailyEntryFormState extends State<DailyEntryForm> {
   final _deadBirdsController = TextEditingController();
 
   DateTime _date = DateUtils.dateOnly(DateTime.now());
+
+  final _entries = <DailyEntry>[];
 
   @override
   void dispose() {
@@ -78,8 +82,24 @@ class _DailyEntryFormState extends State<DailyEntryForm> {
   void _save() {
     if (!_formKey.currentState!.validate()) return;
 
+    if (_entries.any((entry) => entry.date == _date)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Já existe um lançamento para esta data')),
+      );
+      return;
+    }
+
     final cleanTrays = int.parse(_cleanTraysController.text.trim());
     final deadBirds = int.parse(_deadBirdsController.text.trim());
+
+    final entry = DailyEntry(
+      date: _date,
+      cleanTrays: cleanTrays,
+      deadBirds: deadBirds,
+    );
+    setState(() {
+      _entries.add(entry);
+    });
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -124,6 +144,20 @@ class _DailyEntryFormState extends State<DailyEntryForm> {
           ),
           const SizedBox(height: 24),
           FilledButton(onPressed: _save, child: const Text('Salvar')),
+          if (_entries.isNotEmpty) ...[
+            const SizedBox(height: 24),
+            Text(
+              'Lançamentos salvos',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ],
+          for (final entry in _entries)
+            ListTile(
+              title: Text(_formatDate(entry.date)),
+              subtitle: Text(
+                '${entry.cleanTrays} bandejas limpas, ${entry.deadBirds} aves mortas',
+              ),
+            ),
         ],
       ),
     );
